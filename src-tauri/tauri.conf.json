@@ -1,0 +1,82 @@
+{
+  "build": {
+    "beforeDevCommand": "npm run watch",
+    "beforeBuildCommand": "npm run build",
+    "devPath": "../dist",
+    "distDir": "../dist"
+  },
+  "package": {
+    "productName": "Payload Decryptor",
+    "version": "1.0.0"
+  },
+  "tauri": {
+    "allowlist": {
+      "all": false,
+      "shell": { "open": true },
+      "dialog": { "all": true, "open": true, "save": true },
+      "fs": {
+        "readFile": true,
+        "scope": ["$HOME/*", "$DOCUMENT/*", "$DOWNLOAD/*", "**"]
+      },
+      "path": { "all": true },
+      "window": {
+        "all": true,
+        "close": true, "hide": true, "show": true,
+        "maximize": true, "minimize": true, "unmaximize": true, "unminimize": true,
+        "startDragging": true, "setTitle": true, "setResizable": true,
+        "setMinimizable": true, "setMaximizable": true, "setClosable": true,
+        "setFullscreen": true, "setFocus": true, "setAlwaysOnTop": true,
+        "setSize": true, "setMinSize": true, "setMaxSize": true,
+        "setPosition": true, "center": true
+      }
+    },
+    "bundle": {
+      "active": true,
+      "category": "DeveloperTool",
+      "copyright": "© 2026 My DigiShell. All rights reserved.",
+      "deb": { "depends": [] },
+      "externalBin": [],
+      "icon": [
+        "icons/32x32.png",
+        "icons/128x128.png",
+        "icons/128x128@2x.png",
+        "icons/icon.icns",
+        "icons/icon.ico"
+      ],
+      "identifier": "com.mydigishell.payload-decryptor",
+      "longDescription": "A secure, offline desktop tool to decrypt hybrid-encrypted payloads using RSA private keys and AES-256-GCM. Built by My DigiShell.",
+      "macOS": {
+        "entitlements": null,
+        "exceptionDomain": "",
+        "frameworks": [],
+        "providerShortName": null,
+        "signingIdentity": null
+      },
+      "publisher": "My DigiShell",
+      "resources": [],
+      "shortDescription": "Payload Decryptor by My DigiShell",
+      "targets": "all",
+      "windows": {
+        "certificateThumbprint": null,
+        "digestAlgorithm": "sha256",
+        "timestampUrl": ""
+      }
+    },
+    "security": { "csp": null },
+    "updater": { "active": false },
+    "windows": [
+      {
+        "fullscreen": false,
+        "height": 800,
+        "resizable": true,
+        "title": "Payload Decryptor",
+        "width": 1200,
+        "minWidth": 900,
+        "minHeight": 600,
+        "decorations": false,
+        "transparent": false,
+        "fileDropEnabled": true
+      }
+    ]
+  }
+}

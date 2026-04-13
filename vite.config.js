@@ -1,0 +1,26 @@
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+// https://vitejs.dev/config/
+export default defineConfig(async () => ({
+  plugins: [react()],
+
+  // Prevent vite from obscuring Rust errors
+  clearScreen: false,
+
+  server: {
+    port: 1420,
+    strictPort: true,
+  },
+
+  // Env vars the frontend can read (VITE_ prefix or TAURI_ prefix)
+  envPrefix: ["VITE_", "TAURI_"],
+
+  build: {
+    // Tauri uses Chromium on Windows and WebKit on macOS/Linux
+    target: process.env.TAURI_PLATFORM === "windows" ? "chrome105" : "safari13",
+    // Don't minify for debug builds
+    minify: !process.env.TAURI_DEBUG ? "esbuild" : false,
+    sourcemap: !!process.env.TAURI_DEBUG,
+  },
+}));
